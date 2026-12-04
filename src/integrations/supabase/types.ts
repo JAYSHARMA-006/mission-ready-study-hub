@@ -24,6 +24,7 @@ export type Database = {
           name: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -51,6 +52,7 @@ export type Database = {
           student_id: string
           study_material_id: string
         }
+        ComputedFields: never
         Insert: {
           downloaded_at?: string
           id?: string
@@ -89,6 +91,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -118,6 +121,7 @@ export type Database = {
           parent_folder_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -171,6 +175,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           account_status?: string
           avatar_url?: string | null
@@ -208,6 +213,7 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -274,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -291,7 +298,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_exists: { Args: never; Returns: boolean }
+      admin_exists: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
